@@ -4,20 +4,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ajeya Textech — Beyond Textiles. Into Technology.</title>
+<meta name="description" content="Ajeya Textech Private Limited — High-performance technical textile products for defense, transport, medical, and fire safety applications. Sangli, Maharashtra, India.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --teal: #00C49A;
-  --teal-dim: #007D63;
-  --teal-glow: rgba(0,196,154,0.15);
-  --navy: #060D16;
-  --navy-2: #0B1724;
-  --navy-3: #101F30;
-  --navy-4: #162840;
-  --white: #F0F4F8;
-  --muted: rgba(240,244,248,0.5);
-  --border: rgba(0,196,154,0.2);
+  --navy: #2D3256;
+  --navy-light: #3D4470;
+  --navy-deep: #1E2240;
+  --steel: #A8B8C8;
+  --gold: #D4B84A;
+  --gold-dim: rgba(212,184,74,0.15);
+  --white: #F5F7FA;
+  --muted: rgba(245,247,250,0.55);
+  --border: rgba(212,184,74,0.2);
   --mono: 'DM Mono', monospace;
   --body: 'Barlow', sans-serif;
   --display: 'Barlow Condensed', sans-serif;
@@ -34,19 +35,6 @@ body {
   overflow-x: hidden;
 }
 
-/* ── GRID BACKGROUND ── */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(0,196,154,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,196,154,0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-  pointer-events: none;
-  z-index: 0;
-}
-
 /* ── NAV ── */
 nav {
   position: fixed;
@@ -57,20 +45,44 @@ nav {
   justify-content: space-between;
   padding: 0 40px;
   height: 64px;
-  background: rgba(6,13,22,0.85);
+  background: rgba(30,34,64,0.92);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
 
 .nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.nav-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.nav-logo-text .logo-ajeya {
   font-family: var(--display);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--white);
-  text-decoration: none;
 }
-.nav-logo span { color: var(--teal); }
+.nav-logo-text .logo-sep {
+  width: 100%;
+  height: 1.5px;
+  background: var(--gold);
+  margin: 2px 0;
+}
+.nav-logo-text .logo-textech {
+  font-family: var(--display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--steel);
+}
 
 .nav-links {
   display: flex;
@@ -86,22 +98,40 @@ nav {
   text-transform: uppercase;
   transition: color 0.2s;
 }
-.nav-links a:hover { color: var(--teal); }
+.nav-links a:hover { color: var(--gold); }
 
 .nav-cta {
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 500;
   padding: 9px 20px;
-  background: var(--teal);
-  color: var(--navy);
+  background: var(--gold);
+  color: var(--navy-deep);
   border: none;
   cursor: pointer;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   transition: background 0.2s, transform 0.1s;
+  flex-shrink: 0;
 }
-.nav-cta:hover { background: #00dba9; transform: translateY(-1px); }
+.nav-cta:hover { background: #e0c654; transform: translateY(-1px); }
+
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.nav-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--white);
+  transition: all 0.3s;
+}
 
 /* ── HERO ── */
 #hero {
@@ -111,6 +141,18 @@ nav {
   align-items: center;
   padding: 100px 40px 60px;
   overflow: hidden;
+  background: var(--navy-deep);
+}
+
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(212,184,74,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,184,74,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
 }
 
 .hero-bg-text {
@@ -121,17 +163,22 @@ nav {
   font-family: var(--display);
   font-size: clamp(120px, 18vw, 260px);
   font-weight: 700;
-  color: rgba(0,196,154,0.04);
+  color: rgba(212,184,74,0.04);
   letter-spacing: -0.02em;
   pointer-events: none;
   white-space: nowrap;
   user-select: none;
 }
 
+.hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
 .hero-tag {
   font-family: var(--mono);
   font-size: 11px;
-  color: var(--teal);
+  color: var(--gold);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   margin-bottom: 20px;
@@ -144,7 +191,7 @@ nav {
 .hero-tag::before {
   content: '';
   width: 32px; height: 1px;
-  background: var(--teal);
+  background: var(--gold);
 }
 
 .hero-headline {
@@ -158,7 +205,7 @@ nav {
   opacity: 0;
   animation: fadeUp 0.6s 0.35s forwards;
 }
-.hero-headline .accent { color: var(--teal); }
+.hero-headline .accent { color: var(--gold); }
 
 .hero-sub {
   font-size: 16px;
@@ -185,8 +232,8 @@ nav {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 14px 28px;
-  background: var(--teal);
-  color: var(--navy);
+  background: var(--gold);
+  color: var(--navy-deep);
   border: none;
   cursor: pointer;
   font-weight: 500;
@@ -194,7 +241,7 @@ nav {
   text-decoration: none;
   display: inline-block;
 }
-.btn-primary:hover { background: #00dba9; transform: translateY(-2px); }
+.btn-primary:hover { background: #e0c654; transform: translateY(-2px); }
 
 .btn-outline {
   font-family: var(--mono);
@@ -211,7 +258,7 @@ nav {
   text-decoration: none;
   display: inline-block;
 }
-.btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
 
 .hero-stats {
   display: flex;
@@ -222,12 +269,12 @@ nav {
   opacity: 0;
   animation: fadeUp 0.6s 0.8s forwards;
 }
-.stat-item { }
+
 .stat-num {
   font-family: var(--display);
   font-size: 36px;
   font-weight: 700;
-  color: var(--teal);
+  color: var(--gold);
   line-height: 1;
 }
 .stat-label {
@@ -251,7 +298,7 @@ section {
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--gold);
   margin-bottom: 12px;
   display: flex;
   align-items: center;
@@ -260,7 +307,7 @@ section {
 .section-eyebrow::before {
   content: '';
   width: 24px; height: 1px;
-  background: var(--teal);
+  background: var(--gold);
 }
 
 .section-title {
@@ -282,7 +329,7 @@ section {
 
 /* ── ABOUT ── */
 #about {
-  background: var(--navy-2);
+  background: var(--navy);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
@@ -304,20 +351,23 @@ section {
 .about-body strong { color: var(--white); font-weight: 500; }
 
 .about-pillars { display: flex; flex-direction: column; gap: 20px; }
+
 .pillar {
   display: flex;
   gap: 16px;
   padding: 20px;
   border: 1px solid var(--border);
-  background: var(--navy-3);
-  transition: border-color 0.2s;
+  background: var(--navy-light);
+  transition: border-color 0.2s, border-left-color 0.2s;
+  border-left: 3px solid transparent;
 }
-.pillar:hover { border-color: var(--teal); }
+.pillar:hover { border-left-color: var(--gold); }
+
 .pillar-icon {
   font-size: 22px;
   width: 44px;
   height: 44px;
-  background: var(--teal-glow);
+  background: var(--gold-dim);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -338,16 +388,20 @@ section {
 
 /* ── INDUSTRIES ── */
 #industries {
+  background: var(--navy-deep);
   padding: 80px 40px;
+}
+
+.industry-tabs-wrapper {
+  border: 1px solid var(--border);
+  margin-bottom: 40px;
 }
 
 .industry-tabs {
   display: flex;
   gap: 0;
-  margin-bottom: 40px;
-  border: 1px solid var(--border);
-  overflow: hidden;
 }
+
 .ind-tab {
   font-family: var(--mono);
   font-size: 11px;
@@ -355,19 +409,17 @@ section {
   text-transform: uppercase;
   padding: 12px 24px;
   cursor: pointer;
-  border-right: 1px solid var(--border);
   color: var(--muted);
   transition: all 0.2s;
   background: transparent;
   border: none;
-  color: var(--muted);
   flex: 1;
   text-align: center;
   border-right: 1px solid var(--border);
 }
 .ind-tab:last-child { border-right: none; }
-.ind-tab:hover { color: var(--teal); background: var(--teal-glow); }
-.ind-tab.active { background: var(--teal); color: var(--navy); font-weight: 500; }
+.ind-tab:hover { color: var(--gold); background: var(--gold-dim); }
+.ind-tab.active { background: var(--gold); color: var(--navy-deep); font-weight: 500; }
 
 .industry-panel { display: none; }
 .industry-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
@@ -401,20 +453,22 @@ section {
   content: '›';
   position: absolute;
   left: 0;
-  color: var(--teal);
+  color: var(--gold);
+  font-weight: 700;
 }
 
 .ind-products { display: flex; flex-direction: column; gap: 12px; }
+
 .ind-product-card {
   padding: 20px;
   border: 1px solid var(--border);
-  background: var(--navy-3);
+  background: var(--navy-light);
   transition: all 0.2s;
   cursor: default;
 }
 .ind-product-card:hover {
-  border-color: var(--teal);
-  background: var(--navy-4);
+  border-color: var(--gold);
+  background: var(--navy);
   transform: translateX(4px);
 }
 .ind-product-card .pname {
@@ -427,13 +481,13 @@ section {
 .ind-product-card .pspec {
   font-family: var(--mono);
   font-size: 11px;
-  color: var(--teal);
+  color: var(--gold);
   letter-spacing: 0.05em;
 }
 
 /* ── PRODUCTS ── */
 #products {
-  background: var(--navy-2);
+  background: var(--navy-deep);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
@@ -447,17 +501,17 @@ section {
 }
 
 .product-cell {
-  background: var(--navy);
+  background: var(--navy-deep);
   padding: 32px;
-  transition: background 0.2s;
+  transition: background 0.2s, transform 0.2s;
   cursor: default;
 }
-.product-cell:hover { background: var(--navy-3); }
+.product-cell:hover { background: var(--navy-light); transform: translateX(4px); }
 
 .product-cell .num {
   font-family: var(--mono);
   font-size: 11px;
-  color: var(--teal);
+  color: var(--gold);
   letter-spacing: 0.08em;
   margin-bottom: 16px;
   opacity: 0.7;
@@ -481,14 +535,15 @@ section {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 4px 10px;
-  background: var(--teal-glow);
-  color: var(--teal);
+  background: var(--gold-dim);
+  color: var(--gold);
   display: inline-block;
-  border: 1px solid rgba(0,196,154,0.3);
+  border: 1px solid rgba(212,184,74,0.3);
 }
 
-/* ── CERTIFICATIONS / WHY US ── */
+/* ── WHY US ── */
 #why {
+  background: var(--navy);
   padding: 80px 40px;
 }
 
@@ -501,7 +556,7 @@ section {
 .why-card {
   padding: 28px;
   border: 1px solid var(--border);
-  background: var(--navy-2);
+  background: var(--navy-light);
   position: relative;
   overflow: hidden;
   transition: border-color 0.2s;
@@ -511,13 +566,13 @@ section {
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 2px;
-  background: var(--teal);
+  background: var(--gold);
   transform: scaleX(0);
   transition: transform 0.3s;
   transform-origin: left;
 }
 .why-card:hover::before { transform: scaleX(1); }
-.why-card:hover { border-color: rgba(0,196,154,0.4); }
+.why-card:hover { border-color: rgba(212,184,74,0.4); }
 
 .why-icon {
   font-size: 28px;
@@ -549,16 +604,16 @@ section {
   text-transform: uppercase;
   padding: 10px 20px;
   border: 1px solid var(--border);
-  color: var(--teal);
-  background: var(--teal-glow);
+  color: var(--gold);
+  background: var(--gold-dim);
   cursor: default;
   transition: border-color 0.2s;
 }
-.cert-badge:hover { border-color: var(--teal); }
+.cert-badge:hover { border-color: var(--gold); }
 
 /* ── CONTACT ── */
 #contact {
-  background: var(--navy-2);
+  background: var(--navy-deep);
   border-top: 1px solid var(--border);
 }
 
@@ -568,7 +623,6 @@ section {
   gap: 80px;
 }
 
-.contact-info { }
 .contact-detail {
   display: flex;
   gap: 14px;
@@ -577,11 +631,12 @@ section {
   border-bottom: 1px solid var(--border);
 }
 .contact-detail:last-child { border-bottom: none; }
+
 .contact-detail-icon {
   font-size: 18px;
   width: 42px;
   height: 42px;
-  background: var(--teal-glow);
+  background: var(--gold-dim);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -593,7 +648,7 @@ section {
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--gold);
   margin-bottom: 4px;
 }
 .contact-detail-value {
@@ -614,13 +669,13 @@ section {
   font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--gold);
 }
 
 .form-input,
 .form-select,
 .form-textarea {
-  background: var(--navy-3);
+  background: var(--navy-light);
   border: 1px solid var(--border);
   color: var(--white);
   font-family: var(--body);
@@ -629,18 +684,23 @@ section {
   outline: none;
   transition: border-color 0.2s;
   width: 100%;
+  border-radius: 0;
 }
 .form-input:focus,
 .form-select:focus,
-.form-textarea:focus { border-color: var(--teal); background: var(--navy-4); }
+.form-textarea:focus { border-color: var(--gold); background: var(--navy); }
 .form-input::placeholder,
-.form-textarea::placeholder { color: rgba(240,244,248,0.25); }
+.form-textarea::placeholder { color: rgba(245,247,250,0.25); }
 
 .form-select {
   appearance: none;
   cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23A8B8C8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
 }
-.form-select option { background: var(--navy-3); }
+.form-select option { background: var(--navy-light); }
 
 .form-textarea { resize: vertical; min-height: 120px; line-height: 1.5; }
 
@@ -650,8 +710,8 @@ section {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 16px 32px;
-  background: var(--teal);
-  color: var(--navy);
+  background: var(--gold);
+  color: var(--navy-deep);
   border: none;
   cursor: pointer;
   font-weight: 500;
@@ -661,7 +721,7 @@ section {
   gap: 8px;
   align-self: flex-start;
 }
-.form-submit:hover { background: #00dba9; transform: translateY(-2px); }
+.form-submit:hover { background: #e0c654; transform: translateY(-2px); }
 .form-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
 .form-note {
@@ -675,9 +735,9 @@ section {
 .form-success {
   display: none;
   padding: 20px;
-  background: var(--teal-glow);
-  border: 1px solid var(--teal);
-  color: var(--teal);
+  background: var(--gold-dim);
+  border: 1px solid var(--gold);
+  color: var(--gold);
   font-family: var(--mono);
   font-size: 13px;
   letter-spacing: 0.04em;
@@ -692,19 +752,50 @@ footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--navy);
+  background: var(--navy-deep);
 }
 
 .footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.footer-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.footer-logo-text .logo-ajeya {
   font-family: var(--display);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--white);
 }
-.footer-logo span { color: var(--teal); }
+.footer-logo-text .logo-sep {
+  width: 100%;
+  height: 1px;
+  background: var(--gold);
+  margin: 2px 0;
+}
+.footer-logo-text .logo-textech {
+  font-family: var(--display);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--steel);
+}
 
 .footer-copy {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.footer-tagline {
   font-family: var(--mono);
   font-size: 11px;
   color: var(--muted);
@@ -731,15 +822,58 @@ footer {
 @media (max-width: 768px) {
   nav { padding: 0 20px; }
   .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: rgba(30,34,64,0.97);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 20px;
+    gap: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
   section { padding: 60px 20px; }
   #hero { padding: 100px 20px 60px; }
+
   .about-grid,
   .contact-grid,
   .industry-panel.active { grid-template-columns: 1fr; gap: 40px; }
+
   .products-grid { grid-template-columns: 1fr; }
   .why-grid { grid-template-columns: 1fr; }
   .hero-stats { gap: 24px; flex-wrap: wrap; }
   .form-row { grid-template-columns: 1fr; }
+
+  .industry-tabs { flex-wrap: wrap; }
+  .ind-tab { flex: none; width: 50%; border-bottom: 1px solid var(--border); }
+  .ind-tab:nth-child(2) { border-right: none; }
+  .ind-tab:nth-child(3) { border-right: 1px solid var(--border); }
+  .ind-tab:nth-child(4) { border-right: none; border-bottom: none; }
+  .ind-tab:nth-child(3),
+  .ind-tab:nth-child(4) { border-bottom: none; }
+
+  footer {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+    padding: 24px 20px;
+  }
+
+  .hero-headline {
+    font-size: clamp(40px, 10vw, 64px);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-stats { flex-direction: column; gap: 16px; }
+  .stat-item { display: flex; align-items: baseline; gap: 12px; }
 }
 </style>
 </head>
@@ -747,24 +881,40 @@ footer {
 
 <!-- NAV -->
 <nav>
-  <a href="#" class="nav-logo">AJEYA <span>TEX</span>TECH</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#industries">Industries</a></li>
-    <li><a href="#products">Products</a></li>
-    <li><a href="#why">Why Us</a></li>
-    <li><a href="#contact">Contact</a></li>
+  <a href="#" class="nav-logo">
+    <svg width="40" height="40" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ajeya Textech logo mark">
+      <polygon points="30,4 56,52 4,52" fill="#2D3256" stroke="#3D4470" stroke-width="1"/>
+      <polygon points="14,48 30,18 46,48" fill="#A8B8C8" opacity="0.85"/>
+      <polygon points="26,38 30,28 34,38" fill="#D4B84A"/>
+    </svg>
+    <div class="nav-logo-text">
+      <span class="logo-ajeya">AJEYA</span>
+      <span class="logo-sep"></span>
+      <span class="logo-textech">T E X T E C H</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" onclick="closeNav()">About</a></li>
+    <li><a href="#industries" onclick="closeNav()">Industries</a></li>
+    <li><a href="#products" onclick="closeNav()">Products</a></li>
+    <li><a href="#why" onclick="closeNav()">Why Us</a></li>
+    <li><a href="#contact" onclick="closeNav()">Contact</a></li>
   </ul>
+  <button class="nav-hamburger" id="navHamburger" onclick="toggleNav()" aria-label="Toggle navigation">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
   <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Request a Sample</button>
 </nav>
 
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-bg-text">TEXTILE</div>
-  <div>
+  <div class="hero-bg-text">TEXTECH</div>
+  <div class="hero-inner">
     <div class="hero-tag">Est. — Sangli, Maharashtra, India</div>
     <h1 class="hero-headline">
-      Beyond<br>Textiles.<br><span class="accent">Into Technology.</span>
+      BEYOND<br>TEXTILES.<br><span class="accent">INTO TECHNOLOGY.</span>
     </h1>
     <p class="hero-sub">
       High-performance technical textile products engineered for defense, transport, medical, and fire safety applications. Durable. Lightweight. Built for extreme conditions.
@@ -776,15 +926,15 @@ footer {
     <div class="hero-stats">
       <div class="stat-item">
         <div class="stat-num">10+</div>
-        <div class="stat-label">Years of expertise</div>
+        <div class="stat-label">Years of Expertise</div>
       </div>
       <div class="stat-item">
         <div class="stat-num">50+</div>
-        <div class="stat-label">Product variants</div>
+        <div class="stat-label">Product Variants</div>
       </div>
       <div class="stat-item">
         <div class="stat-num">4</div>
-        <div class="stat-label">Core industries</div>
+        <div class="stat-label">Core Industries</div>
       </div>
       <div class="stat-item">
         <div class="stat-num">100%</div>
@@ -798,17 +948,17 @@ footer {
 <section id="about">
   <div class="about-grid">
     <div>
-      <div class="section-eyebrow reveal">Who we are</div>
-      <h2 class="section-title reveal">Precision-engineered textiles for mission-critical applications</h2>
+      <div class="section-eyebrow reveal">Who We Are</div>
+      <h2 class="section-title reveal">Precision-Engineered Textiles for Mission-Critical Applications</h2>
       <div class="about-body reveal">
         <p>
-          <strong>Ajeya Textech Private Limited</strong> is a technical textile-based products manufacturing company headquartered in Kupwad MIDC, Sangli. We specialize in designing and manufacturing high-performance technical textile products for a variety of demanding applications.
+          <strong>Ajeya Textech Private Limited</strong> is a technical textile-based products manufacturing company that specializes in designing and manufacturing high-performance technical textile products for a variety of applications. Our mission is to provide innovative, sustainable, and reliable solutions to our clients in industries such as defense, transport, medical, fire and safety.
         </p>
         <p>
-          Our mission is to provide <strong>innovative, sustainable, and reliable solutions</strong> to our clients in industries such as defense, transport, medical, and fire & safety — where product failure is simply not an option.
+          At Ajeya, we are committed to providing best quality products keeping in mind reducing our environmental impact. We use eco-friendly materials and processes wherever possible, and we strive to minimize waste and energy consumption in all aspects of our operations.
         </p>
         <p>
-          We use the latest materials and technologies to develop products that are durable, lightweight, and resistant to extreme conditions. At every stage, we are committed to reducing our environmental impact through eco-friendly materials and lean processes.
+          We are passionate about using our technical expertise to create products that meet the specific needs of our clients. We use the latest materials and technologies to develop functional products that are durable, lightweight, and resistant to extreme conditions.
         </p>
       </div>
     </div>
@@ -817,28 +967,28 @@ footer {
         <div class="pillar-icon">⚙️</div>
         <div>
           <div class="pillar-title">Precision Engineering</div>
-          <div class="pillar-text">Every product is manufactured to strict dimensional and mechanical tolerances, validated through in-house quality testing.</div>
+          <div class="pillar-text">Every product manufactured to strict tolerances, validated through in-house quality testing.</div>
         </div>
       </div>
       <div class="pillar">
         <div class="pillar-icon">🌱</div>
         <div>
           <div class="pillar-title">Sustainable Processes</div>
-          <div class="pillar-text">Eco-friendly materials and energy-efficient production. We minimize waste at every step of our manufacturing chain.</div>
+          <div class="pillar-text">Eco-friendly materials and energy-efficient production. We minimize waste at every manufacturing step.</div>
         </div>
       </div>
       <div class="pillar">
         <div class="pillar-icon">🔬</div>
         <div>
           <div class="pillar-title">R&D-Driven Innovation</div>
-          <div class="pillar-text">Continuous investment in material research allows us to offer solutions that meet evolving industry standards and client requirements.</div>
+          <div class="pillar-text">Continuous material research to meet evolving industry standards and client requirements.</div>
         </div>
       </div>
       <div class="pillar">
         <div class="pillar-icon">🤝</div>
         <div>
           <div class="pillar-title">Client-Centric Approach</div>
-          <div class="pillar-text">We partner closely with clients from specification to delivery, ensuring each product meets the exact performance criteria required.</div>
+          <div class="pillar-text">We partner from specification to delivery, ensuring products meet exact performance criteria.</div>
         </div>
       </div>
     </div>
@@ -847,85 +997,83 @@ footer {
 
 <!-- INDUSTRIES -->
 <section id="industries">
-  <div class="section-eyebrow reveal">Industries we serve</div>
-  <h2 class="section-title reveal">Built for where it matters most</h2>
+  <div class="section-eyebrow reveal">Industries We Serve</div>
+  <h2 class="section-title reveal">Built for Where It Matters Most</h2>
   <p class="section-sub reveal">Our technical textiles are deployed in some of the most demanding environments on earth. Select an industry to explore our solutions.</p>
 
-  <div class="industry-tabs reveal">
-    <button class="ind-tab active" onclick="showIndustry('defense', this)">Defense</button>
-    <button class="ind-tab" onclick="showIndustry('fire', this)">Fire & Safety</button>
-    <button class="ind-tab" onclick="showIndustry('medical', this)">Medical</button>
-    <button class="ind-tab" onclick="showIndustry('transport', this)">Transport</button>
+  <div class="industry-tabs-wrapper reveal">
+    <div class="industry-tabs">
+      <button class="ind-tab active" onclick="showIndustry('defense', this)">Defense</button>
+      <button class="ind-tab" onclick="showIndustry('fire', this)">Fire &amp; Safety</button>
+      <button class="ind-tab" onclick="showIndustry('medical', this)">Medical</button>
+      <button class="ind-tab" onclick="showIndustry('transport', this)">Transport</button>
+    </div>
   </div>
 
   <div id="panel-defense" class="industry-panel active">
     <div class="ind-content">
-      <h3>Defense & Ballistics</h3>
-      <p>Our defense-grade technical textiles are engineered to meet stringent military specifications. From personal protection to vehicle shielding, our materials provide proven protection without compromising mobility or comfort.</p>
-      <p>All defense products undergo rigorous ballistic testing and are developed in close coordination with procurement specifications.</p>
+      <h3>Defense &amp; Ballistics</h3>
+      <p>Our defense-grade technical textiles meet stringent military specifications. From personal protection to vehicle shielding, our materials provide proven protection without compromising mobility.</p>
       <ul class="ind-features">
-        <li>NIJ Level II / IIIA / III compatible panel systems</li>
+        <li>NIJ Level II/IIIA/III compatible systems</li>
         <li>High-tenacity polyethylene and aramid weaves</li>
         <li>Custom-shaped trauma plates and soft armor</li>
         <li>Vehicle underbody protection fabrics</li>
-        <li>Camouflage and IR-suppressive textile systems</li>
+        <li>Camouflage and IR-suppressive systems</li>
       </ul>
     </div>
     <div class="ind-products">
       <div class="ind-product-card"><div class="pname">Ballistic Body Armor Panels</div><div class="pspec">UHMWPE / Para-Aramid · NIJ Certified</div></div>
       <div class="ind-product-card"><div class="pname">Fragmentation Protection Vest</div><div class="pspec">Woven Aramid · MIL-STD compliant</div></div>
       <div class="ind-product-card"><div class="pname">Soft Armor Inserts</div><div class="pspec">Multi-layer composite · Custom sizing</div></div>
-      <div class="ind-product-card"><div class="pname">Ballistic Helmets Liner</div><div class="pspec">Impact-resistant textile · Lightweight</div></div>
+      <div class="ind-product-card"><div class="pname">Ballistic Helmet Liner</div><div class="pspec">Impact-resistant · Lightweight</div></div>
     </div>
   </div>
 
   <div id="panel-fire" class="industry-panel">
     <div class="ind-content">
-      <h3>Fire & Safety</h3>
-      <p>Our flame-retardant textile solutions are designed to protect personnel and infrastructure in high-temperature and fire-risk environments. Products are tested to national and international fire standards.</p>
-      <p>We manufacture both structural firefighting textiles and industrial FR workwear fabrics for sectors including oil & gas, utilities, and emergency services.</p>
+      <h3>Fire &amp; Safety</h3>
+      <p>Our flame-retardant textile solutions protect personnel and infrastructure in high-temperature and fire-risk environments. Tested to national and international fire standards.</p>
       <ul class="ind-features">
         <li>EN 469 / NFPA 1971 compliant fabrics</li>
         <li>Inherently flame-retardant (IFR) fiber systems</li>
-        <li>Treated FR (TFR) fabrics for industrial use</li>
+        <li>Treated FR (TFR) fabrics</li>
         <li>Thermal barrier and moisture barrier layers</li>
         <li>Anti-static and arc-flash resistant textiles</li>
       </ul>
     </div>
     <div class="ind-products">
-      <div class="ind-product-card"><div class="pname">Structural Firefighting Fabric</div><div class="pspec">3-layer system · EN 469 certified</div></div>
+      <div class="ind-product-card"><div class="pname">Structural Firefighting Fabric</div><div class="pspec">3-layer · EN 469</div></div>
       <div class="ind-product-card"><div class="pname">Industrial FR Workwear Fabric</div><div class="pspec">Inherent FR · ATPV rated</div></div>
-      <div class="ind-product-card"><div class="pname">Thermal Barrier Material</div><div class="pspec">Para-aramid quilted · Lightweight</div></div>
-      <div class="ind-product-card"><div class="pname">Fire Blankets & Curtains</div><div class="pspec">Glass fiber / silica · High temp</div></div>
+      <div class="ind-product-card"><div class="pname">Thermal Barrier Material</div><div class="pspec">Para-aramid quilted</div></div>
+      <div class="ind-product-card"><div class="pname">Fire Blankets &amp; Curtains</div><div class="pspec">Glass fiber/silica</div></div>
     </div>
   </div>
 
   <div id="panel-medical" class="industry-panel">
     <div class="ind-content">
-      <h3>Medical & Healthcare</h3>
-      <p>Medical-grade technical textiles require exceptional purity, biocompatibility, and controlled mechanical properties. Our products serve hospitals, diagnostics, rehabilitation, and surgical applications.</p>
-      <p>All medical textiles are manufactured in clean-room-adjacent environments with strict quality controls and traceability.</p>
+      <h3>Medical &amp; Healthcare</h3>
+      <p>Medical-grade technical textiles require exceptional purity, biocompatibility, and controlled mechanical properties. Serving hospitals, diagnostics, rehabilitation, and surgical applications.</p>
       <ul class="ind-features">
         <li>Antimicrobial woven and non-woven substrates</li>
         <li>Compression bandage and cast materials</li>
-        <li>Orthopedic bracing and support textiles</li>
+        <li>Orthopedic bracing textiles</li>
         <li>Fluid-resistant barrier fabrics</li>
         <li>Bio-compatible wound care textiles</li>
       </ul>
     </div>
     <div class="ind-products">
       <div class="ind-product-card"><div class="pname">Compression Bandage Fabric</div><div class="pspec">Elastic woven · Medical grade</div></div>
-      <div class="ind-product-card"><div class="pname">Surgical Drape Material</div><div class="pspec">Fluid-resistant · Sterile-packed</div></div>
+      <div class="ind-product-card"><div class="pname">Surgical Drape Material</div><div class="pspec">Fluid-resistant</div></div>
       <div class="ind-product-card"><div class="pname">Orthopedic Support Fabric</div><div class="pspec">3D spacer mesh · Breathable</div></div>
-      <div class="ind-product-card"><div class="pname">Antimicrobial Bed Linen</div><div class="pspec">Silver-ion treated · Hospital use</div></div>
+      <div class="ind-product-card"><div class="pname">Antimicrobial Bed Linen</div><div class="pspec">Silver-ion treated</div></div>
     </div>
   </div>
 
   <div id="panel-transport" class="industry-panel">
     <div class="ind-content">
-      <h3>Transport & Automotive</h3>
-      <p>Technical textiles play a critical role in modern transport — from airbag fabrics and seat belt webbing to insulation layers and structural composites for railways and aviation.</p>
-      <p>Our transport-grade products meet OEM quality standards and can be supplied in rolls or precision-cut panels.</p>
+      <h3>Transport &amp; Automotive</h3>
+      <p>Technical textiles play a critical role in modern transport — airbag fabrics, seat belt webbing, insulation, and structural composites for automotive, railway, and aviation.</p>
       <ul class="ind-features">
         <li>Airbag base fabric (PA66 plain weave)</li>
         <li>Seat belt webbing — high tenacity polyester</li>
@@ -937,53 +1085,53 @@ footer {
     <div class="ind-products">
       <div class="ind-product-card"><div class="pname">Airbag Base Fabric</div><div class="pspec">PA66 OPW / coated · OEM grade</div></div>
       <div class="ind-product-card"><div class="pname">Seatbelt Webbing</div><div class="pspec">HT Polyester · FMVSS 209</div></div>
-      <div class="ind-product-card"><div class="pname">Acoustic Insulation Fabric</div><div class="pspec">Multi-layer composite · NVH tested</div></div>
-      <div class="ind-product-card"><div class="pname">Composite Reinforcement</div><div class="pspec">Glass / carbon fiber woven</div></div>
+      <div class="ind-product-card"><div class="pname">Acoustic Insulation Fabric</div><div class="pspec">Multi-layer · NVH tested</div></div>
+      <div class="ind-product-card"><div class="pname">Composite Reinforcement</div><div class="pspec">Glass/carbon fiber woven</div></div>
     </div>
   </div>
 </section>
 
 <!-- PRODUCTS -->
 <section id="products">
-  <div class="section-eyebrow reveal">Our product range</div>
-  <h2 class="section-title reveal">What we manufacture</h2>
+  <div class="section-eyebrow reveal">Our Product Range</div>
+  <h2 class="section-title reveal">What We Manufacture</h2>
   <p class="section-sub reveal">All products are available for custom specifications. Contact us with your technical requirements for a tailored quote.</p>
 
   <div class="products-grid reveal">
     <div class="product-cell">
       <div class="num">01 — PROTECTION</div>
-      <div class="pname">Ballistic & Fragmentation Protection</div>
-      <div class="pdesc">Multi-hit capable panels and soft armor systems manufactured from UHMWPE and para-aramid. Available in NIJ Level II through Level III configurations.</div>
+      <div class="pname">Ballistic &amp; Fragmentation Protection</div>
+      <div class="pdesc">Multi-hit capable panels and soft armor from UHMWPE and para-aramid. NIJ Level II–III.</div>
       <span class="ptag">Defense</span>
     </div>
     <div class="product-cell">
       <div class="num">02 — FIRE SAFETY</div>
       <div class="pname">Flame-Retardant Textiles</div>
-      <div class="pdesc">Inherently and treated FR fabrics for structural firefighting, industrial safety workwear, and thermal protection. EN 469, NFPA compliant.</div>
-      <span class="ptag">Fire & Safety</span>
+      <div class="pdesc">Inherently and treated FR fabrics for structural firefighting, industrial safety, and thermal protection. EN 469, NFPA compliant.</div>
+      <span class="ptag">Fire &amp; Safety</span>
     </div>
     <div class="product-cell">
       <div class="num">03 — MEDICAL</div>
       <div class="pname">Medical-Grade Substrates</div>
-      <div class="pdesc">Biocompatible, antimicrobial, and fluid-resistant textile substrates for surgical, wound care, and orthopedic applications.</div>
+      <div class="pdesc">Biocompatible, antimicrobial, fluid-resistant substrates for surgical, wound care, and orthopedic applications.</div>
       <span class="ptag">Healthcare</span>
     </div>
     <div class="product-cell">
       <div class="num">04 — TRANSPORT</div>
-      <div class="pname">Automotive & Mobility Fabrics</div>
-      <div class="pdesc">High-tenacity airbag fabrics, seatbelt webbing, and acoustic insulation materials meeting international automotive safety standards.</div>
+      <div class="pname">Automotive &amp; Mobility Fabrics</div>
+      <div class="pdesc">High-tenacity airbag fabrics, seatbelt webbing, and acoustic insulation meeting international automotive standards.</div>
       <span class="ptag">Transport</span>
     </div>
     <div class="product-cell">
       <div class="num">05 — COMPOSITES</div>
       <div class="pname">Structural Composite Reinforcements</div>
-      <div class="pdesc">Woven glass, carbon, and hybrid fiber reinforcement fabrics for aerospace, rail, and lightweight structural applications.</div>
+      <div class="pdesc">Glass, carbon, and hybrid fiber reinforcement fabrics for aerospace, rail, and lightweight structural uses.</div>
       <span class="ptag">Industrial</span>
     </div>
     <div class="product-cell">
       <div class="num">06 — CUSTOM</div>
       <div class="pname">Custom-Engineered Solutions</div>
-      <div class="pdesc">We work directly from your specification document. Submit your technical brief and our engineering team will respond with a development proposal.</div>
+      <div class="pdesc">We work directly from your specification document. Submit your brief and our engineering team will respond.</div>
       <span class="ptag">Bespoke</span>
     </div>
   </div>
@@ -992,38 +1140,38 @@ footer {
 <!-- WHY US -->
 <section id="why">
   <div class="section-eyebrow reveal">Why Ajeya Textech</div>
-  <h2 class="section-title reveal">Built on trust and technical depth</h2>
+  <h2 class="section-title reveal">Built on Trust and Technical Depth</h2>
 
   <div class="why-grid reveal">
     <div class="why-card">
       <div class="why-icon">🏭</div>
       <div class="why-title">In-House Manufacturing</div>
-      <div class="why-text">Full production from fiber to finished panel under one roof in our Sangli MIDC facility — ensuring quality control at every stage.</div>
+      <div class="why-text">Full production from fiber to finished panel at our Sangli MIDC facility — quality control at every stage.</div>
     </div>
     <div class="why-card">
       <div class="why-icon">📐</div>
       <div class="why-title">Custom Engineering</div>
-      <div class="why-text">We work from your technical specifications, not catalog sizes. Our engineers develop custom configurations to meet your exact application needs.</div>
+      <div class="why-text">We work from your specifications, not catalog sizes. Engineers develop configurations for your exact application.</div>
     </div>
     <div class="why-card">
       <div class="why-icon">🌿</div>
       <div class="why-title">Sustainable Manufacturing</div>
-      <div class="why-text">Committed to reducing environmental impact through eco-friendly materials, lean production, and minimized waste at every step.</div>
+      <div class="why-text">Eco-friendly materials, lean production, and minimized waste at every step.</div>
     </div>
     <div class="why-card">
       <div class="why-icon">🔍</div>
       <div class="why-title">Rigorous Quality Testing</div>
-      <div class="why-text">Products undergo in-house mechanical, ballistic, flame, and dimensional testing before dispatch. Documentation provided on request.</div>
+      <div class="why-text">Mechanical, ballistic, flame, and dimensional testing before dispatch. Documentation provided.</div>
     </div>
     <div class="why-card">
       <div class="why-icon">🚀</div>
       <div class="why-title">Fast Turnaround</div>
-      <div class="why-text">Lean production processes enable rapid sampling and short lead times for repeat orders, supporting time-critical procurement needs.</div>
+      <div class="why-text">Lean processes enable rapid sampling and short lead times for repeat orders.</div>
     </div>
     <div class="why-card">
       <div class="why-icon">🇮🇳</div>
       <div class="why-title">Make in India</div>
-      <div class="why-text">100% domestically manufactured, supporting Atmanirbhar Bharat. Eligible for government procurement preference under Make in India guidelines.</div>
+      <div class="why-text">100% domestically manufactured. Eligible for government procurement preference under Make in India.</div>
     </div>
   </div>
 
@@ -1038,9 +1186,9 @@ footer {
 
 <!-- CONTACT -->
 <section id="contact">
-  <div class="section-eyebrow reveal">Get in touch</div>
-  <h2 class="section-title reveal">Request a sample or quote</h2>
-  <p class="section-sub reveal">Whether you have a detailed specification or just an early-stage requirement, we're happy to assist. Fill out the form and we'll respond within 1 business day.</p>
+  <div class="section-eyebrow reveal">Get in Touch</div>
+  <h2 class="section-title reveal">Request a Sample or Quote</h2>
+  <p class="section-sub reveal">Whether you have a detailed specification or an early-stage requirement, we're happy to assist. We respond within 1 business day.</p>
 
   <div class="contact-grid">
     <div class="contact-info reveal">
@@ -1048,14 +1196,14 @@ footer {
         <div class="contact-detail-icon">📍</div>
         <div>
           <div class="contact-detail-label">Address</div>
-          <div class="contact-detail-value">H-84, Behind Lathe Polytechnic<br>Kupwad MIDC, Sangli<br>Maharashtra — 416 416</div>
+          <div class="contact-detail-value">H-84, Behind Lathe Polytechnic<br>Kupwad MIDC, Sangli<br>MH-416416</div>
         </div>
       </div>
       <div class="contact-detail">
         <div class="contact-detail-icon">📞</div>
         <div>
           <div class="contact-detail-label">Phone</div>
-          <div class="contact-detail-value">+91 94230 04318</div>
+          <div class="contact-detail-value">+91-9423004318</div>
         </div>
       </div>
       <div class="contact-detail">
@@ -1069,16 +1217,14 @@ footer {
         <div class="contact-detail-icon">🕐</div>
         <div>
           <div class="contact-detail-label">Working Hours</div>
-          <div class="contact-detail-value">Monday – Saturday<br>9:00 AM – 6:00 PM IST</div>
+          <div class="contact-detail-value">Monday–Saturday<br>9:00 AM – 6:00 PM IST</div>
         </div>
       </div>
     </div>
 
     <div class="reveal">
       <form class="contact-form" id="contactForm">
-
-        <!-- Web3Forms access key — replace with your own from web3forms.com (free) -->
-        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY_HERE">
+        <input type="hidden" name="access_key" value="PLACEHOLDER_KEY">
         <input type="hidden" name="subject" value="New Inquiry — Ajeya Textech Website">
         <input type="hidden" name="from_name" value="Ajeya Textech Website">
         <input type="checkbox" name="botcheck" style="display:none">
@@ -1109,11 +1255,12 @@ footer {
           <label class="form-label">Industry / Application *</label>
           <select class="form-select" name="industry" required>
             <option value="">Select industry...</option>
-            <option>Defense & Ballistics</option>
-            <option>Fire & Safety</option>
-            <option>Medical & Healthcare</option>
-            <option>Transport & Automotive</option>
-            <option>Industrial / Other</option>
+            <option>Defense &amp; Ballistics</option>
+            <option>Fire &amp; Safety</option>
+            <option>Medical &amp; Healthcare</option>
+            <option>Transport &amp; Automotive</option>
+            <option>Industrial</option>
+            <option>Other</option>
           </select>
         </div>
 
@@ -1124,7 +1271,7 @@ footer {
             <option>Request a Sample</option>
             <option>Request a Quotation</option>
             <option>Technical Specification Query</option>
-            <option>Partnership / Collaboration</option>
+            <option>Partnership</option>
             <option>General Inquiry</option>
           </select>
         </div>
@@ -1138,7 +1285,7 @@ footer {
           <span>Send Inquiry</span>
           <span>→</span>
         </button>
-        <p class="form-note">We respond within 1 business day. Your data is never shared with third parties.</p>
+        <p class="form-note">We respond within 1 business day. Your data is never shared.</p>
 
         <div class="form-success" id="formSuccess">
           ✓ &nbsp; Message received. We'll get back to you within 1 business day.
@@ -1150,51 +1297,71 @@ footer {
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">AJEYA <span>TEX</span>TECH</div>
+  <div class="footer-logo">
+    <svg width="28" height="28" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <polygon points="30,4 56,52 4,52" fill="#2D3256" stroke="#3D4470" stroke-width="1"/>
+      <polygon points="14,48 30,18 46,48" fill="#A8B8C8" opacity="0.85"/>
+      <polygon points="26,38 30,28 34,38" fill="#D4B84A"/>
+    </svg>
+    <div class="footer-logo-text">
+      <span class="logo-ajeya">AJEYA</span>
+      <span class="logo-sep"></span>
+      <span class="logo-textech">T E X T E C H</span>
+    </div>
+  </div>
   <div class="footer-copy">© 2026 Ajeya Textech Private Limited — Sangli, Maharashtra</div>
+  <div class="footer-tagline">Built with precision.</div>
 </footer>
 
 <script>
+// ── MOBILE NAV TOGGLE ──
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+function closeNav() {
+  document.getElementById('navLinks').classList.remove('open');
+}
+
 // ── INDUSTRY TABS ──
 function showIndustry(id, btn) {
-  document.querySelectorAll('.industry-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.ind-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.industry-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.ind-tab').forEach(function(t) { t.classList.remove('active'); });
   document.getElementById('panel-' + id).classList.add('active');
   btn.classList.add('active');
 }
 
 // ── SCROLL REVEAL ──
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
     if (entry.isIntersecting) {
-      setTimeout(() => entry.target.classList.add('visible'), 80);
+      setTimeout(function() { entry.target.classList.add('visible'); }, 80);
       observer.unobserve(entry.target);
     }
   });
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
 
 // ── CONTACT FORM via Web3Forms ──
-document.getElementById('contactForm').addEventListener('submit', async (e) => {
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
   e.preventDefault();
-  const btn = document.getElementById('submitBtn');
-  const success = document.getElementById('formSuccess');
+  var btn = document.getElementById('submitBtn');
+  var success = document.getElementById('formSuccess');
 
   btn.disabled = true;
   btn.querySelector('span').textContent = 'Sending...';
 
-  const formData = new FormData(e.target);
-  const object = Object.fromEntries(formData);
-  const json = JSON.stringify(object);
+  var formData = new FormData(e.target);
+  var object = Object.fromEntries(formData);
+  var json = JSON.stringify(object);
 
   try {
-    const res = await fetch('https://api.web3forms.com/submit', {
+    var res = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: json
     });
-    const data = await res.json();
+    var data = await res.json();
 
     if (data.success) {
       e.target.reset();
